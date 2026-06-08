@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0D0D0D;
+  --ink-muted: #1A1A1A;
+  --surface: #F5F2EC;
+  --surface-card: #EFEBE3;
+  --surface-border: #DDD8CE;
+  --accent: #C8622A;
+  --accent-hover: #A84F20;
+  --accent-light: #F0D5C2;
+  --muted: #8A8278;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-card); }
+::-webkit-scrollbar-thumb { background: var(--surface-border); border-radius: 3px; }
+
+/* Prose styling for markdown answers */
+.prose-rag { line-height: 1.75; }
+.prose-rag p { margin-bottom: 0.875rem; }
+.prose-rag ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.875rem; }
+.prose-rag ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.875rem; }
+.prose-rag li { margin-bottom: 0.25rem; }
+.prose-rag strong { font-weight: 600; color: var(--ink); }
+.prose-rag code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82em;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+.prose-rag pre {
+  background: var(--ink);
+  color: #F5F2EC;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.prose-rag pre code { background: none; border: none; color: inherit; }
+.prose-rag blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+/* Typing cursor animation */
+.typing-cursor::after {
+  content: '▊';
+  animation: blink 0.75s step-end infinite;
+  color: var(--accent);
+  font-size: 0.9em;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-card) 0%,
+    var(--surface-border) 50%,
+    var(--surface-card) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
